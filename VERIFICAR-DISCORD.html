@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discord - Autorizar Aplicativo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'gg sans', 'Noto Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #1e1f22;
+            color: #dbdee1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .auth-card {
+            background-color: #313338;
+            width: 100%;
+            max-width: 480px;
+            padding: 56px 40px 40px 40px;
+            border-radius: 4px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            position: relative;
+        }
+
+        /* Logo oficial do Discord centralizada no topo */
+        .discord-logo {
+            display: block;
+            margin: 0 auto 32px auto;
+            width: 130px;
+            height: auto;
+        }
+
+        /* Área dos Perfis */
+        .profile-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .profile-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .avatar {
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: #1e1f22;
+        }
+
+        /* Selo de Bot/App Verificado do Discord */
+        .verified-badge {
+            background-color: #5865f2;
+            color: #ffffff;
+            font-size: 9px;
+            font-weight: bold;
+            padding: 2px 4px;
+            border-radius: 3px;
+            text-transform: uppercase;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .profile-name {
+            color: #f2f3f5;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .connection-line {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            background-color: #4e5058;
+            border-radius: 50%;
+        }
+
+        /* Seção de Permissões */
+        .permissions-section {
+            text-align: left;
+            border-top: 1px solid #3f4147;
+            padding-top: 24px;
+            margin-bottom: 24px;
+        }
+
+        .permissions-title {
+            color: #949ba4;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+
+        .permission-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        /* Checkmark verde oficial */
+        .check-icon {
+            color: #23a55a;
+            font-size: 18px;
+            font-weight: bold;
+            margin-right: 14px;
+            line-height: 1;
+        }
+
+        .permission-text {
+            font-size: 15px;
+            color: #dbdee1;
+            line-height: 1.4;
+        }
+
+        .permission-subtext {
+            font-size: 12px;
+            color: #949ba4;
+            margin-top: 2px;
+        }
+
+        /* Disclaimer de Segurança padrão Discord */
+        .disclaimer {
+            font-size: 12px;
+            color: #949ba4;
+            text-align: left;
+            background-color: #2b2d31;
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 24px;
+            line-height: 1.4;
+            border: 1px solid #3f4147;
+        }
+
+        /* Rodapé com os botões */
+        .footer-buttons {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 16px;
+            background-color: #2b2d31;
+            margin: 0 -40px -40px -40px;
+            padding: 16px 40px;
+            border-radius: 0 0 4px 4px;
+        }
+
+        .btn {
+            padding: 10px 24px;
+            font-size: 14px;
+            font-weight: 500;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: background-color 0.15s, color 0.15s;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn-cancel {
+            background-color: transparent;
+            color: #f2f3f5;
+        }
+
+        .btn-cancel:hover {
+            text-decoration: underline;
+        }
+
+        .btn-authorize {
+            background-color: #5865f2;
+            color: #ffffff;
+            padding: 10px 32px;
+        }
+
+        .btn-authorize:hover {
+            background-color: #4752c4;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-card">
+        <!-- Logo do Discord -->
+        <svg class="discord-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 127.14 96.36" fill="#5865F2">
+            <path d="M107.7,8.07A105.15,105.15,0,0,0,77.26,0a77.19,77.19,0,0,0-3.3,6.83A96.67,96.67,0,0,0,53.22,6.83,77.19,77.19,0,0,0,49.88,0,105.15,105.15,0,0,0,19.44,8.07C3.66,31.58-1.86,54.65,1,77.53A105.73,105.73,0,0,0,32,96.36a74.37,74.37,0,0,0,6.72-10.93,68.6,68.6,0,0,1-10.64-5.12c.91-.67,1.81-1.37,2.65-2.1a75.22,75.22,0,0,0,72.94,0c.84.73,1.74,1.43,2.65,2.1a68.86,68.86,0,0,1-10.64,5.12,74.74,74.74,0,0,0,6.72,10.93,105.73,105.73,0,0,0,31-18.83C129.55,50.7,123.54,27.78,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53S36.18,40.36,42.45,40.36,53.83,46,53.83,53,48.72,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.24,60,73.24,53S78.41,40.36,84.69,40.36,96.07,46,96.07,53,91,65.69,84.69,65.69Z"/>
+        </svg>
+        
+        <!-- Área de Perfis Interligados -->
+        <div class="profile-container">
+            <div class="profile-box">
+                <img class="avatar" src="https://www.pngarts.com/files/8/Sad-Anime-Girl-PNG-Image-Background.png" alt="Perfil do Servidor">
+                <div class="verified-badge">✓ Verificado</div>
+                <div class="profile-name">Servidor</div>
+            </div>
+            
+            <div class="connection-line">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+            
+            <div class="profile-box">
+                <img class="avatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Seu Perfil">
+                <div style="height: 17px;"></div> <!-- Espaçador para alinhar o nome com o outro lado -->
+                <div class="profile-name">Você</div>
+            </div>
+        </div>
+
+        <!-- Lista de Acessos solicitados -->
+        <div class="permissions-section">
+            <div class="permissions-title">Este aplicativo quer acessar sua conta para:</div>
+            
+            <div class="permission-item">
+                <div class="check-icon">✓</div>
+                <div>
+                    <div class="permission-text">Ter acesso sua faixa</div>
+                    <div class="permission-subtext">Isso permite identificar suas tags de cargo.</div>
+                </div>
+            </div>
+            
+            <div class="permission-item">
+                <div class="check-icon">✓</div>
+                <div>
+                    <div class="permission-text">Ter acesso seu nome de usuário</div>
+                    <div class="permission-subtext">Acessar seu nome, avatar e discriminador.</div>
+                </div>
+            </div>
+            
+            <div class="permission-item">
+                <div class="check-icon">✓</div>
+                <div>
+                    <div class="permission-text">Ver qual servidor que você está</div>
+                    <div class="permission-subtext">Saber quais comunidades você faz parte.</div>
+                </div>
+            </div>
+            
+            <div class="permission-item">
+                <div class="check-icon">✓</div>
+                <div>
+                    <div class="permission-text">Ver nitro</div>
+                    <div class="permission-subtext">Verificar o status e o nível da sua assinatura Nitro.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Caixa de segurança realista do Discord -->
+        <div class="disclaimer">
+            Isso não permitirá que o aplicativo envie mensagens ou gerencie sua conta de forma independente. Veja os Termos de Serviço do desenvolvedor.
+        </div>
+
+        <!-- Rodapé do Card com os botões -->
+        <div class="footer-buttons">
+            <a href="#" class="btn btn-cancel">Cancelar</a>
+            <a href="https://pt.anotepad.com/note/read/j9drwsmd" class="btn btn-authorize">Autorizar</a>
+        </div>
+
+    </div>
+
+</body>
+</html>
+
